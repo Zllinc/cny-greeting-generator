@@ -1,0 +1,10 @@
+{
+  "name": "generateNewYearImage",
+  "version": "1.0.0",
+  "description": "通义万相 AI 拜年图片生成",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
+

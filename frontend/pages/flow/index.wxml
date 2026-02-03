@@ -1,0 +1,66 @@
+<view class="flow-page">
+  <!-- Step 1 卡片 -->
+  <view class="flow-card">
+    <view class="step-header">
+      <view class="step-icon">🐴</view>
+      <view class="step-title">Step 1：选择对象</view>
+    </view>
+    <view class="step-desc">决定文案语气和风格</view>
+    
+    <view class="target-list">
+      <view class="target-item {{target==='grandparents'?'active':''}}" bindtap="setTarget" data-target="grandparents">
+        <view class="target-icon target-icon-grandparents"></view>
+        <view class="target-name">爷爷奶奶</view>
+      </view>
+      <view class="target-item {{target==='aunt_uncle'?'active':''}}" bindtap="setTarget" data-target="aunt_uncle">
+        <view class="target-icon target-icon-aunt"></view>
+        <view class="target-name">叔叔阿姨</view>
+      </view>
+      <view class="target-item {{target==='teacher_leader'?'active':''}}" bindtap="setTarget" data-target="teacher_leader">
+        <view class="target-icon target-icon-teacher"></view>
+        <view class="target-name">老师领导</view>
+      </view>
+      <view class="target-item {{target==='partner_parents'?'active':''}}" bindtap="setTarget" data-target="partner_parents">
+        <view class="target-icon target-icon-couple"></view>
+        <view class="target-name">对象父母</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Step 2 卡片 -->
+  <view class="flow-card">
+    <view class="step-header">
+      <view class="step-icon step-icon-photo"></view>
+      <view class="step-title">Step 2：上传照片</view>
+    </view>
+    <view class="step-desc">有照片可生成 AI 拜年图片 + 文案；无照片仅生成文案</view>
+
+    <view class="photo-actions">
+      <view class="btn-upload" bindtap="choosePhoto">
+        <view class="btn-upload-icon btn-upload-icon-photo"></view>
+        <view class="btn-upload-text">选择照片</view>
+      </view>
+      <view class="btn-clear" bindtap="clearPhoto">清除</view>
+    </view>
+
+    <view wx:if="{{photoPreview || photoPath}}" class="photo-preview">
+      <image src="{{photoPreview || photoPath}}" mode="aspectFill" class="photo-image"></image>
+      <view class="photo-badge">✓ 已选择</view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <view class="generate-btn" bindtap="goResult">
+    <view class="generate-btn-text">一键生成</view>
+  </view>
+  <view class="generate-tip">AI 智能生成 · 失败自动回退本地模板</view>
+
+  <!-- 点击动效容器 -->
+  <view class="click-effects-container">
+    <view wx:for="{{clickEffects}}" wx:key="id" class="click-effect-item" style="left: {{item.x}}px; top: {{item.y}}px;">
+      <text class="click-effect-icon">{{item.icon}}</text>
+    </view>
+  </view>
+</view>
+
+

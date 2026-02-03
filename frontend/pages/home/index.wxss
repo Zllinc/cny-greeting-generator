@@ -1,0 +1,172 @@
+/* Home page styles */
+.home {
+  padding: 28rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  color: #fff;
+  background: linear-gradient(180deg, #9f0b0b 0%, #d64242 100%);
+  box-shadow: 0 16rpx 40rpx rgba(160, 0, 0, 0.15);
+}
+
+/* 马年水印（无外部素材） */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  background-repeat: no-repeat;
+  background-size: 720rpx 360rpx;
+  background-position: right -120rpx top -40rpx;
+  /* SVG 水印：大“馬”+装饰线 */
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgODAwIDQwMCI+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC42NSIvPgogICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMzUiLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIj4KICAgIDxwYXRoIGQ9Ik01ODAgODAgQzY0MCA2Miw3MDIgNjYsNzYwIDk2Ii8+CiAgICA8cGF0aCBkPSJNNjAwIDExMiBDNjYwIDk0LDcyMCA5OCw3NjggMTI2Ii8+CiAgICA8cGF0aCBkPSJNNjEwIDE0NiBDNjcwIDEzMCw3MzAgMTM2LDc3MiAxNjYiLz4KICA8L2c+CiAgPHRleHQgeD0iNjIwIiB5PSIyNzAiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZm9udC1zaXplPSIyNDAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuOTUiPuOmqDwvdGV4dD4KICA8dGV4dCB4PSI2MzYiIHk9IjMyOCI gZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjcyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIwLjgiPuW5tDwvdGV4dD4KPC9zdmc+");
+}
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12rpx;
+  align-items: center;
+}
+
+.hero-horse {
+  margin-left: auto;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2rpx solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6rpx 16rpx rgba(0, 0, 0, 0.08);
+  /* 使用你提供的马头剪影 SVG，改为金色 */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 1024 1024' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M429.226667 85.333333c41.749333 0 79.530667 17.066667 106.965333 44.693334l8.533333-0.704c11.946667-1.066667 24-1.642667 36.202667-1.642667C802.069333 127.68 981.333333 309.226667 981.333333 533.184 981.333333 757.12 802.069333 938.666667 580.928 938.666667c-2.602667 0-5.205333-0.021333-7.808-0.085334a158.08 158.08 0 0 0 51.413333-117.056c0-87.082667-69.717333-157.696-155.712-157.696a154.624 154.624 0 0 0-119.509333 56.597334l-1.92 2.346666a116.138667 116.138667 0 0 1-88.554667 41.045334c-42.794667 0-80.213333-23.274667-100.629333-58.005334A125.802667 125.802667 0 0 1 85.333333 591.296c0-26.88 8.32-51.797333 22.528-72.213333 16.618667-24.106667 43.242667-48.469333 51.626667-97.770667 6.613333-38.826667 48-137.344 148.245333-209.621333a116.053333 116.053333 0 0 1-1.728-20.032c0-18.816 4.522667-36.586667 12.522667-52.224l2.133333-0.042667a95.573333 95.573333 0 0 1 66.858667 27.221333c5.952-2.56 12.074667-5.034667 18.325333-7.402666a178.858667 178.858667 0 0 1 19.733334-73.813334L429.226667 85.333333z m42.581333 224.128c-82.432 8.533333-155.136 51.712-184.256 111.04 31.402667-22.954667 87.274667-28.586667 102.997333-14.4-0.469333-27.861333 18.901333-79.701333 81.258667-96.64z' fill='%23FFD700'/%3E%3C/svg%3E");
+  background-size: 48rpx 48rpx;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.badge {
+  height: 44rpx;
+  line-height: 44rpx;
+  padding: 0 16rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  background: rgba(255, 215, 0, 0.18);
+  border: 2rpx solid rgba(255, 215, 0, 0.35);
+  color: #fff7cf;
+}
+
+.badge.ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 18rpx;
+  font-size: 44rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.hero-subtitle {
+  position: relative;
+  z-index: 1;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.entry-card {
+  padding: 32rpx;
+  border: 2rpx solid rgba(216, 30, 6, 0.08);
+  background: #fff;
+}
+
+.entry {
+  border-radius: 18rpx;
+  padding: 22rpx 24rpx;
+  min-height: 112rpx;
+  box-sizing: border-box;
+  background: #fff7ea;
+  border: 2rpx solid #f0d2a6;
+  display: flex;
+  align-items: center;
+}
+
+.entry-icon {
+  width: 72rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  font-size: 44rpx;
+  background: linear-gradient(135deg, #ffd37a 0%, #ffea95 100%);
+  border-radius: 16rpx;
+  box-shadow: 0 6rpx 16rpx rgba(212, 175, 55, 0.24);
+}
+
+.entry-title {
+  font-weight: 800;
+  color: #7a1b1b;
+  line-height: 1.2;
+}
+
+.entry-desc {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #8a4b4b;
+}
+
+/* 点击动效容器 */
+.click-effects-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.click-effect-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: clickEffectFade 2s ease-out forwards;
+}
+
+.click-effect-icon {
+  font-size: 64rpx;
+  display: block;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.2));
+}
+
+@keyframes clickEffectFade {
+  0% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translate(-50%, -70%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.9);
+  }
+}

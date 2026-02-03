@@ -1,0 +1,21 @@
+<view style="padding: 28rpx; display:flex; flex-direction: column; gap: 20rpx;">
+  <view class="card">
+    <view style="font-weight: 700; font-size: 36rpx;">隐私说明（MVP）</view>
+    <view class="muted" style="margin-top: 12rpx;">
+      - 图片仅用于生成拜年海报/头像挂件；MVP 默认本地处理，不做身份识别。<br />
+      - 若后续接入云端生成/云存储，会在此处明确告知“上传/保存/保留时长/用途”。<br />
+      - 你可随时清理本地缓存（后续在“我的”页提供）。
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="font-weight: 700; font-size: 36rpx;">版权说明</view>
+    <view class="muted" style="margin-top: 12rpx;">
+      - 模板素材（背景/字体/装饰元素/挂件贴纸）需保证可商用来源。<br />
+      - 用户上传图片的版权与使用责任归用户本人所有。<br />
+      - 本产品不提供换脸/深度伪造/名人导向玩法。
+    </view>
+  </view>
+</view>
+
+

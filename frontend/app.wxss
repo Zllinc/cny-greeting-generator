@@ -1,0 +1,56 @@
+page {
+  background: #f7f7f7;
+  color: #1f1f1f;
+  font-size: 28rpx;
+  position: relative;
+}
+
+/* 马年全局装饰（微妙背景纹理） */
+page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: -1;
+  background-image: 
+    url('data:image/svg+xml;utf8,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><text x="50" y="100" font-size="80" fill="%23d81e06" opacity="0.5">馬</text></svg>');
+  background-size: 300rpx 300rpx;
+  background-repeat: repeat;
+  background-position: 0 0;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 16rpx;
+  text-align: center;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #d80000;
+  color: #ffffff;
+}
+
+.btn-ghost {
+  background: #fff5f5;
+  color: #d80000;
+  border: 2rpx solid #ffd2d2;
+}
+
+.muted {
+  color: #777;
+}
+
+

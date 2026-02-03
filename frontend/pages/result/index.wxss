@@ -1,0 +1,126 @@
+/* Result page styles */
+
+/* 马年限定：奔跑的马 Loading 动画 */
+.loading-wrap {
+  margin-top: 16rpx;
+  text-align: center;
+  padding: 40rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.loading-icon {
+  position: relative;
+  width: 220rpx;
+  height: 90rpx;
+}
+
+.loading-icon::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10rpx;
+  width: 90rpx;
+  height: 70rpx;
+  background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1152 1024" xmlns="http://www.w3.org/2000/svg"><path d="M1151.88 153.2a63.5 63.5 0 0 0-17.18-43.6c-7.56-8-17.16-18.24-27.38-29 22.12-13.68 39-34.98 44.36-61.32a16.16 16.16 0 0 0-12.78-18.98 16 16 0 0 0-3.08-0.3h-240a256 256 0 0 0-256 256H320a192 192 0 0 0-131.12 332.24l-51.24 136.72a128 128 0 0 0-4.32 76l49.7 198.82A32 32 0 0 0 214 1024h132a32 32 0 0 0 31.04-39.76l-52.66-210.52L372 646.54l268 44.62V992a32 32 0 0 0 32 32h128a32 32 0 0 0 32-32V636.44A222.98 222.98 0 0 0 896 480c0-0.44-0.14-0.84-0.16-1.28V448l0.16-64a2.3 2.3 0 0 1-0.16 0.82v-111.04h0.16l31.86 14.22 37.8 75.4a64 64 0 0 0 80.98 30.74l65.1-26A64 64 0 0 0 1152 308.62z m-128 38.8a32 32 0 1 1 32-32 32 32 0 0 1-32.02 32z" opacity=".4" fill="%23d81e06"/><path d="M0 496v112a32 32 0 0 0 32 32h32a32 32 0 0 0 32-32v-112a79.86 79.86 0 0 1 32.72-64.52A191.3 191.3 0 0 1 176.9 320H176a176 176 0 0 0-176 176zM1023.86 128a32 32 0 1 0 32 32 32 32 0 0 0-32-32z" fill="%23d81e06"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: runningHorse 1.2s linear infinite;
+  transform-origin: center center;
+}
+
+.loading-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12rpx;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, rgba(216, 30, 6, 0.08) 0%, rgba(216, 30, 6, 0.25) 50%, rgba(216, 30, 6, 0.08) 100%);
+}
+
+.loading-text {
+  color: #d81e06;
+  font-weight: 700;
+}
+
+.loading-subtext {
+  color: #999;
+  font-size: 24rpx;
+}
+
+/* 配额徽标 */
+.quota-badge {
+  font-size: 22rpx;
+  color: #7a1b1b;
+  background: #fff7ea;
+  border: 2rpx solid #f0d2a6;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  white-space: nowrap;
+}
+
+@keyframes runningHorse {
+  0% {
+    transform: translateX(0) translateY(0) rotate(-2deg);
+  }
+  25% {
+    transform: translateX(40rpx) translateY(-4rpx) rotate(1deg);
+  }
+  50% {
+    transform: translateX(80rpx) translateY(0) rotate(-1deg);
+  }
+  75% {
+    transform: translateX(40rpx) translateY(-4rpx) rotate(1deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(-2deg);
+  }
+}
+
+/* 点击动效容器 */
+.click-effects-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.click-effect-item {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: clickEffectFade 2s ease-out forwards;
+}
+
+.click-effect-icon {
+  font-size: 64rpx;
+  display: block;
+  filter: drop-shadow(0 4rpx 8rpx rgba(0, 0, 0, 0.2));
+}
+
+@keyframes clickEffectFade {
+  0% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translate(-50%, -70%) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.9);
+  }
+}

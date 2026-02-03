@@ -1,0 +1,31 @@
+# 依赖目录
+node_modules/
+**/node_modules/
+
+# 小程序构建产物
+frontend/miniprogram_npm/
+
+# 云函数构建产物
+frontend/cloudfunctions/**/node_modules/
+
+# 开发者工具缓存
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.swp
+*.swo
+
+# 临时文件
+*.tmp
+.cache/
+dist/
+
+# 环境变量（如包含 AppID、密钥等）
+.env
+.env.local
+.env.*.local
+
+# 微信开发者工具私有配置
+project.private.config.json
+

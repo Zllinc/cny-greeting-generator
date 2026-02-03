@@ -1,0 +1,65 @@
+const cloud = require("wx-server-sdk");
+
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
+
+const db = cloud.database();
+
+const COLLECTION = "ai_image_quota";
+const TOTAL_PER_TIME = 1;
+
+function todayKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function calcQuota(doc) {
+  const used = Math.max(0, Number(doc?.used || 0));
+  const shareAvailable = !!doc?.shareAvailable;
+  const total = TOTAL_PER_TIME;
+  const remaining = shareAvailable ? 1 : 0;
+  return {
+    used,
+    total,
+    remaining,
+    shareBonusGranted: shareAvailable, // 兼容旧字段
+    day: doc?.day || todayKey()
+  };
+}
+
+exports.main = async (event, context) => {
+  const { OPENID } = cloud.getWXContext();
+  const day = todayKey();
+
+  try {
+    const { data } = await db
+      .collection(COLLECTION)
+      .where({ openid: OPENID, day })
+      .limit(1)
+      .get();
+
+    let doc = data?.[0] || null;
+    if (!doc) {
+      const created = {
+        openid: OPENID,
+        day,
+        used: 0,
+        shareAvailable: false,
+        createdAt: db.serverDate(),
+        updatedAt: db.serverDate()
+      };
+      const addRes = await db.collection(COLLECTION).add({ data: created });
+      doc = { ...created, _id: addRes._id };
+    }
+
+    const quota = calcQuota(doc);
+    return { success: true, quota };
+  } catch (e) {
+    console.error("❌ [aiQuotaGet] error:", e);
+    return { success: false, error: e?.message || String(e) };
+  }
+};
+
+

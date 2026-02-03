@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/flow/index",
+    "pages/result/index",
+    "pages/legal/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "春节拜年内容工厂",
+    "navigationBarBackgroundColor": "#D80000",
+    "navigationBarTextStyle": "white",
+    "backgroundTextStyle": "light",
+    "backgroundColor": "#F7F7F7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
+
+

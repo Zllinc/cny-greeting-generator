@@ -1,0 +1,11 @@
+{
+  "name": "aiQuotaConsume",
+  "version": "1.0.0",
+  "description": "AI 图片生成配额：消耗一次（按 openid + day，事务保证）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.0"
+  }
+}
+
+

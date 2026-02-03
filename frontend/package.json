@@ -1,0 +1,22 @@
+{
+  "name": "newyear-content-factory-miniprogram",
+  "private": true,
+  "version": "0.1.0",
+  "description": "春节拜年内容工厂（MVP）- 微信小程序端",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "^1.8.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "prettier": "^3.4.2",
+    "miniprogram-api-typings": "^4.0.5",
+    "miniprogram-ci": "^2.1.9"
+  }
+}
+
+

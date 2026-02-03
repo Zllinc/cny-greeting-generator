@@ -1,0 +1,11 @@
+{
+  "name": "aiQuotaGet",
+  "version": "1.0.0",
+  "description": "AI 图片生成配额：查询（按 openid + day）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.0"
+  }
+}
+
+

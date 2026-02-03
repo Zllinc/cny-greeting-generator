@@ -1,0 +1,79 @@
+<view class="home">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="badge">{{heroBadge}}</view>
+      <view class="badge ghost">30 秒 get</view>
+      <view class="hero-horse"></view>
+    </view>
+    <view class="hero-title">{{heroTitle}}</view>
+    <view class="hero-subtitle">上传照片可生成 AI 拜年图片；不上传也能生成可复制文案</view>
+  </view>
+
+  <view class="card entry-card">
+    <view style="font-weight: 700; margin-bottom: 16rpx;">选择入口</view>
+
+    <view style="display: flex; flex-direction: column; gap: 16rpx;">
+      <view class="entry" bindtap="goFlow" data-scene="moments">
+        <view style="display: flex; align-items: center; gap: 12rpx;">
+          <view class="entry-icon">🐴</view>
+          <view style="flex: 1;">
+            <view class="entry-title">发朋友圈</view>
+            <view class="entry-desc">更轻松、更短、更适合公开展示</view>
+          </view>
+        </view>
+      </view>
+      <view class="entry" bindtap="goFlow" data-scene="family_group">
+        <view style="display: flex; align-items: center; gap: 12rpx;">
+          <view class="entry-icon">🧧</view>
+          <view style="flex: 1;">
+            <view class="entry-title">发家族群</view>
+            <view class="entry-desc">更温暖、更团圆、更适合群聊氛围</view>
+          </view>
+        </view>
+      </view>
+      <view class="entry" bindtap="goFlow" data-scene="elders_dm">
+        <view style="display: flex; align-items: center; gap: 12rpx;">
+          <view class="entry-icon">🏮</view>
+          <view style="flex: 1;">
+            <view class="entry-title">发给长辈</view>
+            <view class="entry-desc">更正式、更尊敬、更稳妥不尴尬</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex; justify-content: space-between; align-items: center;">
+      <view style="font-weight: 700;">最近一次作品</view>
+      <view class="muted" style="font-size: 24rpx;" bindtap="goLegal">隐私与版权</view>
+    </view>
+    <view wx:if="{{last}}" style="margin-top: 12rpx;">
+      <image
+        wx:if="{{last.posterPath}}"
+        src="{{last.posterPath}}"
+        mode="aspectFill"
+        style="width: 100%; height: 280rpx; border-radius: 16rpx;"
+      ></image>
+      <view class="muted" style="margin-top: 12rpx;">上次生成时间：{{last.createdAtText}}</view>
+      <view class="btn btn-ghost" style="margin-top: 12rpx;" bindtap="goLast">继续查看</view>
+    </view>
+    <view wx:else class="muted" style="margin-top: 12rpx;">暂无作品，快去生成一张吧～</view>
+  </view>
+
+  <!-- 隐藏分享封面 Canvas（运行时生成，用于 onShareAppMessage.imageUrl） -->
+  <canvas
+    type="2d"
+    id="shareCanvas"
+    style="position: fixed; left: -9999rpx; top: -9999rpx; width: 600rpx; height: 480rpx;"
+  ></canvas>
+
+  <!-- 点击动效容器 -->
+  <view class="click-effects-container">
+    <view wx:for="{{clickEffects}}" wx:key="id" class="click-effect-item" style="left: {{item.x}}px; top: {{item.y}}px;">
+      <text class="click-effect-icon">{{item.icon}}</text>
+    </view>
+  </view>
+</view>
+
+
