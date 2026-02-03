@@ -100,7 +100,7 @@ if (isGenerating || timeSinceLastGenerate < DEBOUNCE_TIME) {
 | 变量名 | 变量值 | 说明 |
 |--------|--------|------|
 | `AI_API_URL` | `https://api.deepseek.com/chat/completions` | DeepSeek API 地址 |
-| `AI_API_KEY` | `sk-4722dd6b0532473e84354c5510658031` | 你的 DeepSeek API Key |
+| `AI_API_KEY` | `sk-xxxxxxxxxxxxxxxx` | 你的 DeepSeek API Key（格式：`sk-` 开头） |
 
 **如果没有**：
 - 点击 **"新增环境变量"**

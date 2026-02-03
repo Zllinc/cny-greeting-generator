@@ -99,7 +99,7 @@ Generated copies: [...]
 
 **解决**：
 1. 点击顶部"云开发"按钮
-2. 确认云环境 ID 是否正确：`cloud1-9ge3zxvo98f0919b`
+2. 确认云环境 ID（在 `app.js` 中配置）
 3. 如果提示"未开通"，点击"开通云开发"
 
 ---
@@ -162,7 +162,7 @@ Generated copies: [...]
 ```bash
 curl https://api.deepseek.com/chat/completions \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer sk-4722dd6b0532473e84354c5510658031" \
+  -H "Authorization: Bearer YOUR_API_KEY_HERE" \
   -d '{
     "model": "deepseek-chat",
     "messages": [
@@ -170,6 +170,8 @@ curl https://api.deepseek.com/chat/completions \
     ]
   }'
 ```
+
+**注意**：将 `YOUR_API_KEY_HERE` 替换为你的真实 API Key
 
 **预期返回**：
 ```json

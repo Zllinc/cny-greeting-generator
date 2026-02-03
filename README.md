@@ -46,14 +46,14 @@
 2. 点击左侧"+"号 或 选择"导入项目"
 3. 填写信息：
    - **项目目录**：选择 `/Users/cunzili/Desktop/lzc/frontend`
-   - **AppID**：使用你的 AppID（已配置：`wx8f3bad2b655e9824`）
+   - **AppID**：使用你的 AppID（在 `project.config.json` 中配置）
    - **项目名称**：春节拜年内容工厂
 4. 点击"导入"
 
 ### 第三步：开通云开发与部署云函数
 
 1. 在开发者工具中，点击顶部"云开发"按钮
-2. 确认云环境 ID 为：`cloud1-9ge3zxvo98f0919b`
+2. 确认云环境 ID（在 `app.js` 中配置）
 3. **上传必需云函数**（右键 → "上传并部署：云端安装依赖"）：
    - ✅ `getCopyTemplates` - 文案模板
    - ✅ `getTemplateList` - 海报模板列表

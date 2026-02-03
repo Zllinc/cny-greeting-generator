@@ -14,7 +14,7 @@ url error, please check url！
 ### 错误原因
 通义万相 API 无法访问微信云存储的临时 URL：
 ```
-https://636c-cloud1-9ge3zxvo98f0919b-1398655409.tcb.qcloud.la/user-photos/...?sign=...&t=...
+https://[你的云环境ID].tcb.qcloud.la/user-photos/...?sign=...&t=...
 ```
 
 这是微信云存储生成的带签名的临时访问链接，通义万相 API 服务器：

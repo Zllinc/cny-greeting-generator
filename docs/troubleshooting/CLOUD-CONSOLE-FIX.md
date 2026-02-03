@@ -18,7 +18,7 @@
 ### 方法 B：直接访问
 1. 打开浏览器，访问：https://console.cloud.tencent.com/tcb
 2. 使用微信扫码登录
-3. 选择你的云环境：`cloud1-9ge3zxvo98f0919b`
+3. 选择你的云环境（在 `app.js` 中配置的云环境 ID）
 
 ---
 
