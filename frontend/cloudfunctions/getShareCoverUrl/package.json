@@ -1,0 +1,10 @@
+{
+  "name": "getShareCoverUrl",
+  "version": "1.0.0",
+  "description": "获取分享封面图的临时 URL（云函数版本，解决权限问题）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
+

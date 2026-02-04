@@ -1,0 +1,11 @@
+{
+  "name": "uploadShareCover",
+  "version": "1.0.0",
+  "description": "上传分享封面图到云存储",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
+
+

@@ -1,0 +1,11 @@
+{
+  "name": "getShareCoverConfig",
+  "version": "1.0.0",
+  "description": "获取分享封面图配置（从云数据库读取）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}
+
+

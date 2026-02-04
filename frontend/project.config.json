@@ -1,7 +1,44 @@
 {
   "description": "春节拜年内容工厂（MVP）- 微信小程序 + 云开发",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "glob",
+        "value": "node_modules/**/*"
+      },
+      {
+        "type": "glob",
+        "value": "cloudfunctions/**/node_modules/**/*"
+      },
+      {
+        "type": "file",
+        "value": "package-lock.json"
+      },
+      {
+        "type": "file",
+        "value": "package.json"
+      },
+      {
+        "type": "glob",
+        "value": "*.md"
+      },
+      {
+        "type": "glob",
+        "value": "*.log"
+      },
+      {
+        "type": "glob",
+        "value": ".git/**/*"
+      },
+      {
+        "type": "file",
+        "value": ".DS_Store"
+      },
+      {
+        "type": "file",
+        "value": "images/share-cover.png"
+      }
+    ],
     "include": []
   },
   "setting": {

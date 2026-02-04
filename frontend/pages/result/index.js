@@ -6,6 +6,7 @@ const { drawBackground, drawDecorations, drawTextWithWrap } = require("../../uti
 const { fetchQuota, consumeOnce, grantShareBonusOnce, getQuotaText } = require("../../utils/aiImageQuota");
 const { renderShareCover } = require("../../utils/shareCover");
 const { triggerClickEffect } = require("../../utils/clickEffect");
+const { getShareCoverUrl } = require("../../utils/shareCoverCloud");
 
 function todayKey() {
   const d = new Date();
@@ -52,7 +53,7 @@ Page({
     clickEffects: [], // 点击动效列表
     isGeneratingCopy: false // 文案生成状态
   },
-  onLoad(query) {
+  async onLoad(query) {
     const scene = query?.scene || "moments";
     const target = query?.target || "grandparents";
     const useAI = query?.useAI === "1";
@@ -83,7 +84,7 @@ Page({
         aiPosterUrl: last.aiPosterUrl || ""
       });
       this.refreshAIPosterQuota();
-      this.prepareShareCover();
+      await this.prepareShareCover();
       return; // 不重新生成，直接返回
     }
     
@@ -97,7 +98,7 @@ Page({
       timestamp
     });
     this.refreshAIPosterQuota();
-    this.prepareShareCover();
+    await this.prepareShareCover();
     this.loadCopies();
   },
   async onReady() {
@@ -629,6 +630,33 @@ Page({
 
   // ===== 分享封面图（高转化）=====
   async prepareShareCover() {
+    // ✅ 优先使用云存储的静态图片，如果没有配置则使用 Canvas 生成
+    const app = getApp();
+    
+    // 如果配置还没加载，等待一下（最多等待 2 秒）
+    let retryCount = 0;
+    while (!app.globalData.shareCoverFileID && retryCount < 20) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+      retryCount++;
+    }
+    
+    console.log('🔍 [result] shareCoverFileID:', app.globalData.shareCoverFileID);
+    
+    if (app.globalData.shareCoverFileID) {
+      const cloudUrl = await getShareCoverUrl(app.globalData.shareCoverFileID);
+      console.log('🔍 [result] cloudUrl:', cloudUrl);
+      if (cloudUrl) {
+        this.setData({ shareImageUrl: cloudUrl });
+        console.log('✅ [result] 使用云存储分享封面:', cloudUrl);
+        return;
+      } else {
+        console.warn('⚠️ [result] 云存储 URL 获取失败，降级到 Canvas');
+      }
+    } else {
+      console.warn('⚠️ [result] 未配置 shareCoverFileID，使用 Canvas 生成');
+    }
+    
+    // 降级：使用 Canvas 生成
     try {
       const { canvas, width, height } = await this.getCanvas("#shareCanvas");
       const ctx = canvas.getContext("2d");
@@ -649,7 +677,7 @@ Page({
       const path = out?.tempFilePath || "";
       if (path) {
         this.setData({ shareImageUrl: path });
-        console.log("✅ [shareCover] ready:", path);
+        console.log("✅ [shareCover] Canvas 生成成功:", path);
       }
     } catch (e) {
       console.warn("⚠️ [shareCover] 生成失败（不影响分享）:", e);
@@ -811,13 +839,12 @@ Page({
     const app = getApp();
     // 记录"即将分享"，回到页面时尝试发放奖励
     set(KEY.shareRewardPending, { at: Date.now(), from: "share_menu" });
-    // ✅ 优先使用自定义静态图片，如果不存在则使用 Canvas 生成的图片
-    // 支持 .jpg 和 .png 格式
-    const customShareImage = "/images/share-cover.png"; // 自定义分享封面图路径
+    // ✅ 优先使用 Canvas 生成的图片（避免大文件打包问题）
+    // 如果用户需要自定义图片，建议上传到云存储并使用网络 URL
     return {
       title: app.globalData.zodiacUI.shareTitle,
       path: `/pages/home/index?from=share&scene=${scene}&target=${target}`,
-      imageUrl: customShareImage || this.data.shareImageUrl || "", // ✅ 优先使用自定义图片
+      imageUrl: this.data.shareImageUrl || "", // ✅ 使用 Canvas 生成的分享封面
       success: () => {
         track("share_success", { from: "result" });
         // 标记分享已发生，回到页面再发放奖励（兼容部分机型不回调）

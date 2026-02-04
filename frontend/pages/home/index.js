@@ -4,6 +4,7 @@ const { getUIText } = require("../../config/zodiac");
 const { grantShareBonusOnce } = require("../../utils/aiImageQuota");
 const { renderShareCover } = require("../../utils/shareCover");
 const { triggerClickEffect } = require("../../utils/clickEffect");
+const { getShareCoverUrl } = require("../../utils/shareCoverCloud");
 
 Page({
   data: {
@@ -14,7 +15,34 @@ Page({
     shareImageUrl: "",
     clickEffects: [] // 点击动效列表
   },
-  onLoad() {
+  async onLoad() {
+    // ✅ 优先使用云存储的静态图片，如果没有配置则使用 Canvas 生成
+    const app = getApp();
+    
+    // 如果配置还没加载，等待一下（最多等待 2 秒）
+    let retryCount = 0;
+    while (!app.globalData.shareCoverFileID && retryCount < 20) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+      retryCount++;
+    }
+    
+    console.log('🔍 [home] shareCoverFileID:', app.globalData.shareCoverFileID);
+    
+    if (app.globalData.shareCoverFileID) {
+      const cloudUrl = await getShareCoverUrl(app.globalData.shareCoverFileID);
+      console.log('🔍 [home] cloudUrl:', cloudUrl);
+      if (cloudUrl) {
+        this.setData({ shareImageUrl: cloudUrl });
+        console.log('✅ [home] 使用云存储分享封面:', cloudUrl);
+        return;
+      } else {
+        console.warn('⚠️ [home] 云存储 URL 获取失败，降级到 Canvas');
+      }
+    } else {
+      console.warn('⚠️ [home] 未配置 shareCoverFileID，使用 Canvas 生成');
+    }
+    
+    // 降级：使用 Canvas 生成
     this.prepareShareCover();
   },
   onShow() {
@@ -113,13 +141,12 @@ Page({
     wx.navigateTo({ url: "/pages/legal/index" });
   },
   onShareAppMessage() {
-    // ✅ 优先使用自定义静态图片，如果不存在则使用 Canvas 生成的图片
-    // 支持 .jpg 和 .png 格式
-    const customShareImage = "/images/share-cover.png"; // 自定义分享封面图路径
+    // ✅ 优先使用 Canvas 生成的图片（避免大文件打包问题）
+    // 如果用户需要自定义图片，建议上传到云存储并使用网络 URL
     return {
       title: "春节拜年内容工厂｜AI 一键生成拜年图片与文案",
       path: "/pages/home/index?from=share",
-      imageUrl: customShareImage || this.data.shareImageUrl || "",
+      imageUrl: this.data.shareImageUrl || "",
       success: () => {
         track("share_success", { from: "home" });
         grantShareBonusOnce().then((res) => {
